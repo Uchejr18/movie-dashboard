@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Movie Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-title">
+        <h1>Movie Statistics Dashboard</h1>
+        <p>Visual representation of movie genres and ratings.</p>
+    </div>
+
+    <a href="/" class="btn edit-btn">Back to Dashboard</a>
+
+    <div class="movie-card">
+        <h2>Movies by Genre</h2>
+        <canvas id="genreChart"></canvas>
+    </div>
+
+        <br><br>
+
+    <div class="movie-card">
+        <h2>Movie Ratings</h2>
+        <canvas id="ratingsChart"></canvas>
+    </div>
+    
+        <script>
+
+            //first chart
+            async function loadChart() {
+
+                const response = await fetch("/api/movies/stats");
+
+                const data = await response.json();
+
+                const labels = data.map(item => item._id);
+
+                const counts = data.map(item => item.count);
+
+                new Chart(
+                    document.getElementById("genreChart"),
+                    {
+                        type: "bar",
+
+                        data: {
+                            labels: labels,
+
+                            datasets: [{
+                                label: "Movies Per Genre",
+                                data: counts,
+                                backgroundColor: "royalblue"
+                            }]
+                        }
+                    }
+                );
+
+                //second chart
+                const allMovies = await fetch("/api/movies");
+
+                const movies = await allMovies.json();
+
+                const movieTitles = movies.map(movie => movie.title);
+
+                const ratings = movies.map(movie => movie.rating);
+
+                new Chart(
+                    document.getElementById("ratingsChart"),
+                    {
+                        type: "bar",
+
+                        data: {
+                            labels: movieTitles,
+
+                            datasets: [{
+                                label: "Ratings",
+                                data: ratings,
+                                backgroundColor: "orange"
+                            }]
+                        }
+                    }
+                );
+
+            }
+
+            loadChart();
+
+        </script>
+</div>
+</body>
+</html>

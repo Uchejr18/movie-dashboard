@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    
+<div class="top-bar">
+
+        <div class="page-title">
+            <h1>Movie Dashboard</h1>
+            <p>Store, manage and analyse movie information</p>
+        </div>
+
+        <div class="button-group">
+
+            <a href="/add" class="btn add-btn">Add Movie</a>
+            <a href="/stats" class="btn add-btn">Statistics</a>
+
+        </div>
+    </div>
+
+    <div class="stats-box">
+        <h2>Total Movies: <%= totalMovies %></h2>
+    </div>
+
+    
+
+        <% movies.forEach(movie => { %>
+
+            <div class="movie-card">
+
+                        <h3><%= movie.title %></h3>
+
+                        <p><strong>Genre:</strong> <%= movie.genre %></p>
+
+                        <p><strong>Director:</strong> <%= movie.director %></p>
+
+                        <p><strong>Year:</strong> <%= movie.year %></p>
+
+                        <p><strong>Rating:</strong> ⭐ <%= movie.rating %></p>
+
+                        <p><strong>Revenue:</strong> $<%= movie.revenue %></p>
+
+                        <p><strong>Runtime:</strong> <%= movie.runtime %> mins</p>
+                        
+                        <div class="button-group">
+                            <form action="/delete/<%= movie._id %>" method="POST">
+
+                                <button type="submit" class="btn delete-btn">Delete Movie</button>
+
+                            </form>
+
+                            <a href="/edit/<%= movie._id %>" class="btn edit-btn">Edit Movie</a>
+                        </div>
+            </div>
+
+        <% }) %>
+
+</div>
+
+</body>
+</html>
