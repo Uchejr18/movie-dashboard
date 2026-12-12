@@ -10,6 +10,7 @@
 
 <body>
 
+<!-- Statistics dashboard page -->
 <div class="container">
 
     <div class="page-title">
@@ -19,21 +20,22 @@
 
     <a href="/" class="btn edit-btn">Back to Dashboard</a>
 
+    <!-- Bar chart showing number of movies per genre -->
     <div class="movie-card">
         <h2>Movies by Genre</h2>
         <canvas id="genreChart"></canvas>
     </div>
 
-        <br><br>
-
+    <!-- Bar chart comparing movie ratings -->
     <div class="movie-card">
         <h2>Movie Ratings</h2>
         <canvas id="ratingsChart"></canvas>
     </div>
-    
+
         <script>
 
-            //first chart
+            //First Chart
+            // Load chart data from API routes and generate statistics charts
             async function loadChart() {
 
                 const response = await fetch("/api/movies/stats");

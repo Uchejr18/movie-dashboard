@@ -1,43 +1,33 @@
+// Import required packages
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 
+
+// Load environment variables
 dotenv.config();
 
+// Import Movie model
 const Movie = require("./models/Movie");
 
+// Create Express application
 const app = express();
 
+// Configure EJS as the view engine
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static("public"));
 
-mongoose.connect(process.env.MONGO_URI)
+// Connect application to MongoDB database
+mongoose.connect("mongodb://127.0.0.1:27017/moviedb")
     .then(() => console.log("MongoDB Connected"))
     .catch(err => console.log(err));
 
-
+// Homepage route - display all stored movies
 app.get("/", async (req, res) => {
     const movies = await Movie.find();
     res.render("index", { movies, totalMovies: movies.length });
-});
-
-app.get("/seed", async (req, res) => {
-
-    const movie = new Movie({
-        title: "Interstellar",
-        genre: "Sci-Fi",
-        director: "Christopher Nolan",
-        year: 2014,
-        rating: 8.7,
-        revenue: 701,
-        runtime: 169
-    });
-
-    await movie.save();
-
-    res.send("Movie Added");
 });
 
 app.get("/add", (req, res) => {
@@ -52,6 +42,7 @@ app.get("/edit/:id", async (req, res) => {
 
 });
 
+// Create a new movie record
 app.post("/add", async (req, res) => {
 
     const movie = new Movie({
@@ -69,6 +60,7 @@ app.post("/add", async (req, res) => {
     res.redirect("/");
 });
 
+// Delete a movie record
 app.post("/delete/:id", async (req, res) => {
 
     await Movie.findByIdAndDelete(req.params.id);
@@ -77,6 +69,7 @@ app.post("/delete/:id", async (req, res) => {
 
 });
 
+// Update an existing movie record
 app.post("/edit/:id", async (req, res) => {
 
     await Movie.findByIdAndUpdate(req.params.id, {
@@ -95,12 +88,14 @@ app.post("/edit/:id", async (req, res) => {
 
 });
 
+// Statistics page displaying charts
 app.get("/stats", (req, res) => {
 
     res.render("stats");
 
 });
 
+// API route used by Chart.js to show movies grouped by genre
 app.get("/api/movies/stats", async (req, res) => {
 
     const result = await Movie.aggregate([
@@ -124,8 +119,7 @@ app.get("/api/movies", async (req, res) => {
 
 });
 
-
-
+// Start web server on port 3000
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
